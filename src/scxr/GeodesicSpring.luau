@@ -119,7 +119,9 @@ local ERROR_FORMAT = "%q is not a valid member of GeodesicSpring."
 -- core PRODUCTION NOTES (f)). The 1e-12 literals elsewhere in
 -- this file are different tolerances (perp-direction resolution,
 -- Karcher iteration, transport guards), left local.
-local EPSILON = Trigintaduonions.Tolerances.rel
+local EPSILON: number = if (Trigintaduonions :: any).Tolerances ~= nil
+	then (Trigintaduonions :: any).Tolerances.rel
+	else 1e-9
 -- Max curvature step before subdividing. Tightened from 0.15 to 0.01: the
 -- single-step splitting error is O(dx^3), so at 0.15 rad a long, fast
 -- trajectory (|v| = 50 rad/s over 1 s, ~31 rad of travel) accumulated 0.028 rad
@@ -621,7 +623,7 @@ function GeodesicSpring.logMap(p: Trigintaduonion, q: Trigintaduonion): Triginta
 		-- resolution of its own direction (~1e-16/|w| noise, the same
 		-- 1e-12 threshold the core's slerp uses for its antipodal
 		-- fallback). Any unit tangent direction is a valid log here.
-		computeLogMap(pUnit, LOGMAP_NO_HINT, qUnit, SCRATCH_U0)
+		computeLogMap(pUnit :: any, LOGMAP_NO_HINT, qUnit, SCRATCH_U0)
 		return Trigintaduonions.new(SCRATCH_U0)
 	end
 	-- theta/|w| is a scalar ratio (<= pi/1e-12 here, finite); the direction
@@ -1669,8 +1671,6 @@ function GeodesicSpring.__newindex(self: GeodesicSpring, index: string, value: a
 	if index == "Position" or index == "p" then
 		local oldPos, velocity = _positionVelocity(self, now)
 		local newPos = Trigintaduonions.normalize(value :: Trigintaduonion)
-		-- newPos and the parallel-transported velocity are fresh, but
-		-- they still go through commitState (single-store rule).
 		commitState(self, newPos, parallelTransport(oldPos, newPos, velocity), now)
 	elseif index == "Velocity" or index == "v" then
 		local position, _ = _positionVelocity(self, now)
@@ -1682,8 +1682,6 @@ function GeodesicSpring.__newindex(self: GeodesicSpring, index: string, value: a
 	elseif index == "Damping" or index == "d" then
 		local position, velocity = _positionVelocity(self, now)
 		commitState(self, position, velocity, now)
-		-- Clamp negative damping to 0 (matching new() and Spring): negative
-		-- damping injects energy and runs away.
 		self._damping = math.max(0, value)
 	elseif index == "Speed" or index == "s" then
 		local position, velocity = _positionVelocity(self, now)
@@ -1691,9 +1689,6 @@ function GeodesicSpring.__newindex(self: GeodesicSpring, index: string, value: a
 		self._speed = if value < 0 then 0 else value
 	elseif index == "Clock" then
 		local position, velocity = _positionVelocity(self, now)
-		-- Read the new clock ONCE (the old code read it twice: once
-		-- implicitly via _positionVelocity's `now` above and once for
-		-- the stamp) and stamp the committed state with its time.
 		local newTime = value()
 		self._clock = value
 		commitState(self, position, velocity, newTime)

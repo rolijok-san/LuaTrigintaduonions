@@ -53,11 +53,12 @@ trigintaduonions are validated, matching the core's fail-fast rule
 for constructed values. Tables, strings and integers are
 length/depth-checked as before.)
 
-PAYLOAD SIZE (audit C3, NOT fixed here — needs a policy decision):
-Roblox silently drops UnreliableRemoteEvent payloads over ~900 bytes
-and RemoteEvent has its own limit; this module still does not
-warn on oversized payloads. A single trigintaduonion is 130 B (f32)
-or 258 B (f64) including the arg-count/tag bytes.
+PAYLOAD SIZE (audit C3): Fire* warns once per BufferRemote when a packed
+payload exceeds PayloadWarnBytes. Default: 900 B for UnreliableRemoteEvent
+(Roblox silently drops larger payloads), disabled for RemoteEvent. Pass
+PayloadWarnBytes = false to disable or a number to override. Pack/PackV2
+are not checked. A single trigintaduonion is 130 B (f32) or 258 B (f64)
+including the arg-count/tag bytes.
 ]]
 
 local Players = game:GetService("Players")
@@ -85,6 +86,7 @@ local MAX_ARGS = 255
 local MAX_TABLE_ENTRIES = 1024
 local MAX_STRING_BYTES = 16384
 local MAX_DEPTH = 8
+local UNRELIABLE_PAYLOAD_LIMIT = 900
 local INITIAL_CAPACITY = 256
 
 -- Largest finite f32 magnitude (~3.4028235e38). A trigintaduonion
@@ -113,11 +115,14 @@ type Reader = {
 
 export type BufferRemoteOptions = {
 	HighPrecisionFloats: boolean?,
+	PayloadWarnBytes: (number | false)?,
 }
 
 export type BufferRemote = {
 	Remote: RemoteEvent | UnreliableRemoteEvent,
 	_f64: boolean,
+	_warnBytes: number?,
+	_sizeWarned: boolean,
 	FireServer: (self: BufferRemote, ...any) -> (),
 	FireClient: (self: BufferRemote, player: Player, ...any) -> (),
 	FireAllClients: (self: BufferRemote, ...any) -> (),
@@ -547,9 +552,18 @@ end
 
 function BufferRemote.wrap(remote: RemoteEvent | UnreliableRemoteEvent, options: BufferRemoteOptions?): BufferRemote
 	local f64 = if options and options.HighPrecisionFloats then true else false
+	local opt = if options then options.PayloadWarnBytes else nil
+	local warnBytes: number? = nil
+	if typeof(opt) == "number" then
+		warnBytes = opt
+	elseif opt == nil and remote:IsA("UnreliableRemoteEvent") then
+		warnBytes = UNRELIABLE_PAYLOAD_LIMIT
+	end
 	local self = {
 		Remote = remote,
 		_f64 = f64,
+		_warnBytes = warnBytes,
+		_sizeWarned = false,
 	}
 	return (setmetatable(self, BufferRemote) :: any) :: BufferRemote
 end
@@ -608,28 +622,46 @@ function BufferRemote.UnpackV2(self: BufferRemote, data: buffer): (boolean, ...a
 	return true, table.unpack(args, 1, count)
 end
 
+local function checkPayloadSize(self: BufferRemote, payload: buffer, fnName: string)
+	local limit = self._warnBytes
+	if limit and not self._sizeWarned then
+		local size = buffer.len(payload)
+		if size > limit then
+			self._sizeWarned = true
+			warn(`BufferRemote: {fnName} payload is {size} bytes (limit {limit}) on '{self.Remote:GetFullName()}' and may be dropped. Further size warnings for this remote are suppressed.`)
+		end
+	end
+end
+
 function BufferRemote.FireServer(self: BufferRemote, ...: any)
 	assert(RunService:IsClient(), "BufferRemote: FireServer can only be called from the client")
 	local remote = self.Remote :: RemoteEvent
-	remote:FireServer(packArgs(self._f64, ...))
+	local payload = packArgs(self._f64, ...)
+	checkPayloadSize(self, payload, "FireServer")
+	remote:FireServer(payload)
 end
 
 function BufferRemote.FireClient(self: BufferRemote, player: Player, ...: any)
 	assert(RunService:IsServer(), "BufferRemote: FireClient can only be called from the server")
 	local remote = self.Remote :: RemoteEvent
-	remote:FireClient(player, packArgs(self._f64, ...))
+	local payload = packArgs(self._f64, ...)
+	checkPayloadSize(self, payload, "FireClient")
+	remote:FireClient(player, payload)
 end
 
 function BufferRemote.FireAllClients(self: BufferRemote, ...: any)
 	assert(RunService:IsServer(), "BufferRemote: FireAllClients can only be called from the server")
 	local remote = self.Remote :: RemoteEvent
-	remote:FireAllClients(packArgs(self._f64, ...))
+	local payload = packArgs(self._f64, ...)
+	checkPayloadSize(self, payload, "FireAllClients")
+	remote:FireAllClients(payload)
 end
 
 function BufferRemote.FireAllClientsExcept(self: BufferRemote, excluded: Player, ...: any)
 	assert(RunService:IsServer(), "BufferRemote: FireAllClientsExcept can only be called from the server")
 	local remote = self.Remote :: RemoteEvent
 	local payload = packArgs(self._f64, ...)
+	checkPayloadSize(self, payload, "FireAllClientsExcept")
 	for _, player in Players:GetPlayers() do
 		if player ~= excluded then
 			remote:FireClient(player, payload)
