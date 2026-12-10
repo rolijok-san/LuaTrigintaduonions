@@ -14,15 +14,22 @@
 ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒
  ▐▓▓▓▓▓   ▐▓▓▓▓▓  ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓▓▒▒    ▐▓▓▓▓▓    ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓   ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓ 
 
-RadianSpring -- Scalar shortest-arc angle spring in [-2pi, 2pi) toward 0.
+RadianSpring -- Scalar shortest-arc angle spring in [-pi, pi) toward 0.
 
 Created by CRIMOFD (2025). Released under the MIT License.
 ]]
 
 --[[
     AUTHOR: CRIMOFD
-    RadianSpring -- Lazily-evaluated scalar shortest-arc spring over angles in [-2pi, 2pi),
+    RadianSpring -- Lazily-evaluated scalar shortest-arc spring over angles in [-pi, pi),
     springing toward 0.
+
+    The range is [-pi, pi), not [-2pi, 2pi): an angle of 4.5 rad is the same
+    rotation as 4.5 - 2pi = -1.783 rad, and the spring must take the 1.78-rad
+    short way home, not the 4.5-rad long way. (The old [-2pi, 2pi) wrap kept
+    4.5 as-is, so new(4.5) started with a -4.5 rad error and Peek(0.01) gave
+    velocity -0.0446 -- the long way round. With the [-pi, pi) wrap the same
+    call gives velocity +0.0177, toward 0 the short way.)
 
     Based on RadianSpring from LuaQuaternion:
     https://github.com/probablytukars/LuaQuaternion
@@ -32,12 +39,21 @@ Created by CRIMOFD (2025). Released under the MIT License.
 ]]
 
 local ERROR_FORMAT = "%q is not a valid member of RadianSpring."
+-- Default comparison tolerance for EstimateSettleTime. This value
+-- (1e-9) intentionally EQUALS Trigintaduonions.Tolerances.rel,
+-- but it is kept as a local literal: RadianSpring is a scalar
+-- module with no dependency on the core, and requiring the core
+-- for one number would add a load-order dependency for nothing.
+-- If the policy value ever changes, update this literal with it.
 local EPSILON = 1e-9
+local PI = math.pi
 local TAU = math.pi * 2
-local TWO_TAU = TAU * 2
 
+-- Wrap to [-pi, pi): the canonical shortest-arc representative. pi itself maps
+-- to -pi (half-open interval), so wrap(x) - x is always a multiple of 2pi and
+-- |wrap(x)| <= pi: the spring's error to 0 is never more than half a turn.
 local function wrap(x: number): number
-	return ((x + TAU) % TWO_TAU) - TAU
+	return ((x + PI) % TAU) - PI
 end
 
 -- Shortest signed arc from angle x to 0: wrap(-x)

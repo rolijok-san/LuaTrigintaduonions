@@ -1,0 +1,12 @@
+{
+  "name": "Development Portal",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$ignoreUnknownInstances": true,
+      "LuaTrigintaduonions": {
+        "$path": "default.project.json"
+      }
+    }
+  }
+}

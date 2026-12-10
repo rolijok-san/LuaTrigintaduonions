@@ -17,13 +17,53 @@
 BufferRemote -- Buffered network transport helpers.
 
 Created by CRIMOFD (2025). Released under the MIT License.
-]]
 
+PRECISION (measured 2026-12-08, audit finding 8): the DEFAULT is f32
+(HighPrecisionFloats = false). Every non-integer float — scalar or
+trigintaduonion component — loses roughly 1e-7 relative per component
+on the wire (worst measured per-component relative error 5.9e-8 over
+200 trigintaduonions in the audit; 5.78e-8 in the refurbishment sweep
+in spec/AlgebraBridgeBuffers.spec.lua; Phase 2b pins the 2^-24 bound
+in spec/Phase2b.spec.lua section 11). f32 overflow is silent at pack
+time for SCALARS: |x| > ~3.4e38 packs to inf, and subnormal-f32
+magnitudes pack to 0. For TRIGINTADUONIONS, Pack now THROWS on a
+NaN/inf component or an f32-overflowing component (Phase 2b, fail
+fast at the trust boundary); Unpack still rejects such payloads by
+returning (false). Pass { HighPrecisionFloats = true } for exact f64
+round-trips. There is NO checksum: a corrupted payload that still
+parses yields wrong values, by design — see the audit (C4).
+
+VERSIONED ENVELOPE (Phase 2b): PackV2 / UnpackV2 prefix the v1
+payload with [0x52 'R'][version 1] so a future format change can be
+detected instead of misread. The payload itself is byte-identical to
+v1. UnpackV2 accepts only the envelope; v1 Unpack rejects a v2
+payload. The v1 Pack/Unpack wire format is unchanged.
+
+UNPACK CONTRACT (refurbishment, audit finding 8): Unpack /
+ConnectServer / ConnectClient NEVER throw on a corrupt payload.
+Unpack returns (false) and the Connect* handlers warn and drop the
+payload. In particular a trigintaduonion whose unpacked components
+are not all finite (crafted NaN/inf bytes, or an f32 overflow such as
+a 1e39 component) is REJECTED (Unpack returns false) instead of
+throwing out of the handler — readValue validates each component
+finite before Trigintaduonions.fromArray, and unpackArgs wraps the
+read loop in pcall so any validation throw becomes a clean failure.
+(Scalar f32/f64 values are passed through unchecked: only
+trigintaduonions are validated, matching the core's fail-fast rule
+for constructed values. Tables, strings and integers are
+length/depth-checked as before.)
+
+PAYLOAD SIZE (audit C3, NOT fixed here — needs a policy decision):
+Roblox silently drops UnreliableRemoteEvent payloads over ~900 bytes
+and RemoteEvent has its own limit; this module still does not
+warn on oversized payloads. A single trigintaduonion is 130 B (f32)
+or 258 B (f64) including the arg-count/tag bytes.
+]]
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local Trigintaduonions = require(script.Parent.Trigintaduonions)
+local Trigintaduonions = require("./Trigintaduonions")
 
 local TAG_NIL = 0
 local TAG_FALSE = 1
@@ -46,6 +86,18 @@ local MAX_TABLE_ENTRIES = 1024
 local MAX_STRING_BYTES = 16384
 local MAX_DEPTH = 8
 local INITIAL_CAPACITY = 256
+
+-- Largest finite f32 magnitude (~3.4028235e38). A trigintaduonion
+-- component beyond it cannot be represented in f32 mode (Phase 2b:
+-- Pack now throws instead of silently packing inf).
+local F32_MAX = 3.4028234663852886e38
+
+-- Versioned envelope (Phase 2b): PackV2 prefixes the v1 payload
+-- with [0x52 'R'][version 1]. UnpackV2 accepts only that envelope;
+-- v1 Unpack rejects a v2 payload (0x52 reads as an arg count of 82
+-- and the length check fails) instead of misreading it.
+local V2_MAGIC = 0x52
+local V2_VERSION = 1
 
 type Writer = {
 	buf: buffer,
@@ -74,6 +126,8 @@ export type BufferRemote = {
 	ConnectClient: (self: BufferRemote, callback: (...any) -> ()) -> RBXScriptConnection,
 	Pack: (self: BufferRemote, ...any) -> buffer,
 	Unpack: (self: BufferRemote, data: buffer) -> (boolean, ...any),
+	PackV2: (self: BufferRemote, ...any) -> buffer,
+	UnpackV2: (self: BufferRemote, data: buffer) -> (boolean, ...any),
 }
 
 local BufferRemote = {}
@@ -217,10 +271,31 @@ local function writeValue(w: Writer, val: any, f64: boolean, depth: number)
 		if getmetatable(tbl :: any) == Trigintaduonions then
 			writeU8(w, TAG_TRIGINTADUONION)
 			for i = 1, 32 do
+				-- Phase 2b: Pack validates trigintaduonions the same
+				-- way Unpack does (audit finding 8, extended to the
+				-- pack side). A NaN/inf component, or a component
+				-- beyond the f32 range in f32 mode, THROWS here --
+				-- fail fast at the trust boundary -- instead of
+				-- packing bytes that Unpack would then reject.
+				-- (Scalar f32/f64 values are still passed through
+				-- unchecked, as documented in the file header.)
+				local c = tbl[i] or 0
+				if c ~= c then
+					error("BufferRemote: cannot pack trigintaduonion component " .. i .. " (NaN)", 0)
+				end
+				if c == math.huge or c == -math.huge then
+					error("BufferRemote: cannot pack trigintaduonion component " .. i .. " (inf)", 0)
+				end
+				if not f64 and (c > F32_MAX or c < -F32_MAX) then
+					error(
+						"BufferRemote: cannot pack trigintaduonion component " .. i .. " (|x| > f32 max ~3.4e38)",
+						0
+					)
+				end
 				if f64 then
-					writeF64(w, tbl[i] or 0)
+					writeF64(w, c)
 				else
-					writeF32(w, tbl[i] or 0)
+					writeF32(w, c)
 				end
 			end
 			return
@@ -363,6 +438,22 @@ local function readValue(r: Reader, f64: boolean, depth: number): (boolean, any)
 			end
 			r.cursor += stride
 		end
+		-- Refurbishment (audit finding 8): validate BEFORE fromArray.
+		-- A crafted NaN/inf component, or an f32 overflow (|x| > 3.4e38
+		-- packs to inf), must be rejected, not silently accepted as a
+		-- trigintaduonion — and the throw must surface as an unpack
+		-- FAILURE (see unpackArgs), never out of Unpack / Connect*.
+		-- Explicit check (not relying on fromArray alone) so the rule
+		-- holds whatever the core's validation toggle says.
+		for i = 1, 32 do
+			local c = components[i]
+			if c ~= c then
+				error("BufferRemote: trigintaduonion component " .. i .. " is NaN", 0)
+			end
+			if c == math.huge or c == -math.huge then
+				error("BufferRemote: trigintaduonion component " .. i .. " is inf (f32 overflow or crafted payload)", 0)
+			end
+		end
 		return true, Trigintaduonions.fromArray(components)
 	elseif tag == TAG_TABLE then
 		if not canRead(r, 2) then
@@ -406,7 +497,11 @@ local function packArgs(f64: boolean, ...: any): buffer
 	return finalBuf
 end
 
-local function unpackArgs(f64: boolean, data: buffer): (boolean, { any }, number)
+-- Reads the arg list. Returns (false, {}, 0) on malformed data; may
+-- THROW on a validation failure (non-finite trigintaduonion, bad
+-- CFrame rotation, ...). Callers must go through unpackArgs, which
+-- converts the throw into a clean failure.
+local function readArgs(f64: boolean, data: buffer): (boolean, { any }, number)
 	local len = buffer.len(data)
 	if len < 1 then
 		return false, {}, 0
@@ -436,6 +531,20 @@ local function unpackArgs(f64: boolean, data: buffer): (boolean, { any }, number
 	return true, out, argCount
 end
 
+-- Refurbishment (audit finding 8): the v2 core's fromArray validates
+-- finite, so a corrupted payload — or an f32 overflow — used to THROW
+-- out of Unpack / ConnectServer / ConnectClient, which have no pcall
+-- anywhere. The throw is now caught here and reported as an unpack
+-- failure, matching the module's warn-on-failure story: Unpack returns
+-- (false), the Connect* handlers warn and drop the payload.
+local function unpackArgs(f64: boolean, data: buffer): (boolean, { any }, number)
+	local ok, success, args, count = pcall(readArgs, f64, data)
+	if not ok or not success then
+		return false, {}, 0
+	end
+	return true, args, count
+end
+
 function BufferRemote.wrap(remote: RemoteEvent | UnreliableRemoteEvent, options: BufferRemoteOptions?): BufferRemote
 	local f64 = if options and options.HighPrecisionFloats then true else false
 	local self = {
@@ -451,6 +560,48 @@ end
 
 function BufferRemote.Unpack(self: BufferRemote, data: buffer): (boolean, ...any)
 	local ok, args, count = unpackArgs(self._f64, data)
+	if not ok then
+		return false
+	end
+	return true, table.unpack(args, 1, count)
+end
+
+-- Versioned envelope (Phase 2b): PackV2 prefixes the v1 payload
+-- with [0x52 'R'][version 1] so a future format change can be
+-- detected instead of misread. The payload itself is byte-identical
+-- to v1 (same tags, same f32/f64 choice); only the envelope is new.
+-- UnpackV2 accepts ONLY the envelope (a v1 payload, a bad version,
+-- or a truncated buffer returns false); v1 Unpack rejects a v2
+-- payload (the magic reads as arg count 82 and the length check
+-- fails). Use PackV2/UnpackV2 when both ends are on this version.
+local function packArgsV2(f64: boolean, ...: any): buffer
+	local inner = packArgs(f64, ...)
+	local out = buffer.create(2 + buffer.len(inner))
+	buffer.writeu8(out, 0, V2_MAGIC)
+	buffer.writeu8(out, 1, V2_VERSION)
+	buffer.copy(out, 2, inner, 0, buffer.len(inner))
+	return out
+end
+
+local function unpackArgsV2(f64: boolean, data: buffer): (boolean, { any }, number)
+	local len = buffer.len(data)
+	if len < 3 then
+		return false, {}, 0
+	end
+	if buffer.readu8(data, 0) ~= V2_MAGIC or buffer.readu8(data, 1) ~= V2_VERSION then
+		return false, {}, 0
+	end
+	local inner = buffer.create(len - 2)
+	buffer.copy(inner, 0, data, 2, len - 2)
+	return unpackArgs(f64, inner)
+end
+
+function BufferRemote.PackV2(self: BufferRemote, ...: any): buffer
+	return packArgsV2(self._f64, ...)
+end
+
+function BufferRemote.UnpackV2(self: BufferRemote, data: buffer): (boolean, ...any)
+	local ok, args, count = unpackArgsV2(self._f64, data)
 	if not ok then
 		return false
 	end
@@ -505,7 +656,7 @@ function BufferRemote.ConnectServer(self: BufferRemote, callback: (player: Playe
 end
 
 function BufferRemote.ConnectClient(self: BufferRemote, callback: (...any) -> ()): RBXScriptConnection
-	assert(RunService:IsClient(), "BufferRemote: ConnectClient can only be called from the client LMFAO")
+	assert(RunService:IsClient(), "BufferRemote: ConnectClient can only be called from the client")
 	local remote = self.Remote :: RemoteEvent
 	local f64 = self._f64
 	return remote.OnClientEvent:Connect(function(data: unknown)

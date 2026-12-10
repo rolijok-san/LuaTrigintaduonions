@@ -5,11 +5,11 @@
 ▐▓▓      ▐▓▓  ▐▓▓  ▐▓▓▐▓▓     ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓ ▐▓▓     ▐▓▓     ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓
 ▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
 ▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓▐▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓     
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓▓    ▐▓▓    ▐▓▓▓▓▓▓▀ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓▓▓▓▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▓▓▓ 
-▐▒▒      ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒      ▐▒▒
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░  ▐░░
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░  ▐░░
+▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓▐▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓     
+▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓▓    ▐▓▓    ▐▓▓▓▓▓▓▀ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓▓▓▓▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▓▓▓ 
+▐▒▒      ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒      ▐▒▒
+▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░  ▐░░  ▐░░
+▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░  ▐░░  ▐░░
 ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒
  ▐▓▓▓▓▓   ▐▓▓▓▓▓  ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓▓▒▒    ▐▓▓▓▓▓    ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓   ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓ 
 
@@ -23,7 +23,11 @@ single analytical damped harmonic oscillator whose state is one 32D value:
   Slot layout (1-based, matching Trigintaduonions component indexing):
     1..4   = quaternion (qW, qX, qY, qZ)  -- exact quaternion subalgebra of the 32D space
     5..7   = position (pX, pY, pZ)
-    8..32  = free extra channels (FOV, zoom, aim scalar, ...) via SetExtra/GetExtra
+    8..32  = 25 free extra channels (FOV, zoom, aim scalar, ...) via SetExtra/GetExtra
+           -- slots 8..32 inclusive is 25, not 24: the README / init.luau prose
+           -- saying "24 extra channels" is wrong; the code is self-consistent
+           -- at 25 (checkExtraSlot, anyExtraNonZero, IsSettled all span 8..32).
+           -- Docs to fix, not the code.
 
 The oscillator update is purely linear (add/scale/blend), so the spring path never
 runs the 1024-multiply Cayley-Dickson product. Rotation is interpolated nlerp-style
@@ -32,9 +36,13 @@ For curvature-exact rotation springs use GeodesicSpring instead.
 
 REWRITE NOTES
 - Shortest-path rotation: q and -q are the same rotation, but a flat-space nlerp
-    between them travels the LONG way round. Every Target / Position write is now
-    sign-aligned (dot >= 0) with the reference quaternion, so the spring always takes
-    the short arc.
+    between them travels the LONG way round. Target writes are sign-aligned
+    (dot >= 0) against the CURRENT POSITION and Position writes against the
+    current target, so the spring always takes the short arc. (Aligning a new
+    target against the PREVIOUS target instead is wrong: with position 178.8
+    deg about +X, old target identity and new target 178.8 deg about -X, the
+    old reference stored the far hemisphere and the spring travelled 6.241 rad
+    instead of the 0.0419 rad shortest arc -- 149x.)
 - Zero-extras fast path: until SetExtra/SetExtras is first used, pose writes return
     Bridge.fromCFrame's value directly when no hemisphere sign flip is needed.
 - Scratch-buffer reuse: Impulse, SetExtra/SetExtras, and internal pose assembly
@@ -61,15 +69,19 @@ API:
 
 ]]
 
-local Trigintaduonions = require(script.Parent.Trigintaduonions)
-local TrigintaduonionsSpring = require(script.Parent.TrigintaduonionsSpring)
-local Bridge = require(script.Parent.Bridge)
+local Trigintaduonions = require("./Trigintaduonions")
+local TrigintaduonionsSpring = require("./TrigintaduonionsSpring")
+local _AlgebraTools = require("./AlgebraTools")
+local Bridge = require("./Bridge")
 
 type Trigintaduonion = Trigintaduonions.Trigintaduonion
 
 local DIM: number = Trigintaduonions.Dimension
 local ERROR_FORMAT = "%q is not a valid member of PoseSpring."
 
+-- Extra channels occupy slots FIRST_EXTRA_SLOT..DIM = 8..32 inclusive = 25 channels.
+-- (The README / init.luau prose saying "24 extra channels" is wrong btw; the code
+-- is self-consistent at 25. Docs to fix, not the code.)
 local FIRST_EXTRA_SLOT = 8
 local LAST_POSE_SLOT = FIRST_EXTRA_SLOT - 1
 
@@ -77,11 +89,12 @@ local DEFAULT_POSITION_EPS = 1e-3 -- studs
 local DEFAULT_ROTATION_EPS = 1e-3 -- radians
 local DEFAULT_VELOCITY_EPS = 1e-2 -- raw state units / second
 
--- Reusable scratch buffers for Impulse, SetExtra/SetExtras, and pose composition.
--- Committed values clone the backing array at the store boundary so scratch memory
--- never aliases any stored spring state.
+--[[ 
+Reusable scratch buffers for Impulse, SetExtra/SetExtras, and pose composition.
+Committed values call fromArray at the store boundary so scratch memory
+never aliases any stored spring state.
+]]
 local IMPULSE_VALUES: { number } = table.create(DIM, 0)
-local IMPULSE_TRIG: Trigintaduonion = Trigintaduonions.fromArray(IMPULSE_VALUES)
 
 local POSE_SCRATCH_VALUES: { number } = table.create(DIM, 0)
 local EXTRA_SCRATCH_VALUES: { number } = table.create(DIM, 0)
@@ -268,7 +281,7 @@ function PoseSpring.Impulse(self: PoseSpring, linearVelocity: Vector3)
 	for i = FIRST_EXTRA_SLOT, DIM do
 		IMPULSE_VALUES[i] = 0
 	end
-	((self :: any)._spring :: any):Impulse(IMPULSE_TRIG)
+	((self :: any)._spring :: any):Impulse(Trigintaduonions.fromArray(IMPULSE_VALUES))
 end
 
 function PoseSpring.TimeSkip(self: PoseSpring, delta: number)
@@ -327,6 +340,13 @@ end
 
 -- Distance to the target: (linear studs, angular radians). Rotation error is the true
 -- angle between the two orientations (shortest arc), independent of quaternion sign.
+-- This is the spring's ACTUAL remaining path length, not just a lower bound: the
+-- Target setter sign-aligns the stored target against the current position, so the
+-- flat-space path the inner spring takes IS the short arc. (Before that fix the
+-- setter aligned to the previous target, the stored target could sit in the
+-- opposite hemisphere, and GetError reported 0.0419 rad while the spring
+-- travelled 6.24 rad.) The |dot| here is the honest shortest-arc metric between
+-- two orientations; the lie was in what got stored, not in this formula.
 function PoseSpring.GetError(self: PoseSpring): (number, number)
 	local spring: any = (self :: any)._spring
 	local position: Trigintaduonion = spring.Position
@@ -341,8 +361,21 @@ function PoseSpring.GetError(self: PoseSpring): (number, number)
 	local tn = math.sqrt(quatDot(target, target))
 	local angular = 0
 	if pn > 0 and tn > 0 then
-		local c = math.min(1, math.abs(quatDot(position, target)) / (pn * tn))
-		angular = 2 * math.acos(c)
+		-- cos(θ/2) = |p·t| / (|p||t|); sin(θ/2) = |vector part of
+		-- t·conj(p)| / (|p||t|). atan2 keeps full precision at tiny
+		-- angles, where 2*acos(|dot|) returns exactly 0 below ~1e-8
+		-- rad and IsSettled() falsely claimed settled (v4, P7 -- the
+		-- same acos floor G12 fixed in GeodesicSpring). The vector-part
+		-- magnitude is sign-convention independent. No clamp is
+		-- needed: atan2 handles c slightly above 1 from rounding.
+		local pw, px, py, pz = position[1] or 0, position[2] or 0, position[3] or 0, position[4] or 0
+		local tw, tx, ty, tz = target[1] or 0, target[2] or 0, target[3] or 0, target[4] or 0
+		local c = math.abs(quatDot(position, target)) / (pn * tn)
+		local qx = tx * pw - tw * px - ty * pz + tz * py
+		local qy = ty * pw - tw * py - tz * px + tx * pz
+		local qz = tz * pw - tw * pz - tx * py + ty * px
+		local s = math.sqrt(qx * qx + qy * qy + qz * qz) / (pn * tn)
+		angular = 2 * math.atan2(s, c)
 	end
 
 	return linear, angular
@@ -432,9 +465,18 @@ local SETTERS: { [string]: (any, any) -> () } = {
 	end,
 	Target = function(raw, value)
 		local spring: any = raw._spring
+		-- Sign-align the new target against the CURRENT POSITION, not the previous
+		-- target: q and -q are the same rotation, and aligning to the previous
+		-- target can store the hemisphere opposite the position, making the
+		-- spring travel the long way round (measured: position 178.8 deg about
+		-- +X, old target identity, new target 178.8 deg about -X took a 6.241 rad
+		-- path instead of the 0.0419 rad shortest arc). The extras still carry
+		-- from the previous target; only the hemisphere reference changed.
+		-- Note: reading spring.Position runs the inner spring's lazy evaluation,
+		-- so the reference is the position the spring is actually at right now.
 		local previous: Trigintaduonion = spring.Target
 		local carry: Trigintaduonion? = if raw._hasExtras then previous else nil
-		spring.Target = composePoseInto(POSE_SCRATCH_VALUES, value :: CFrame, carry, previous)
+		spring.Target = composePoseInto(POSE_SCRATCH_VALUES, value :: CFrame, carry, spring.Position)
 	end,
 	Damping = function(raw, value)
 		raw._spring.Damping = value

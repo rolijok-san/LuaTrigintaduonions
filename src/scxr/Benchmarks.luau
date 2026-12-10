@@ -18,33 +18,14 @@ Benchmarks -- Monte Carlo algebraic identity sweeps & performance timing suite.
 Created by CRIMOFD (2025). Released under the MIT License.
 ]]
 
---[[
-    AUTHOR: CRIMOFD
-    Benchmarks -- Property-Based Algebraic Verification & Performance Suite for 32D Trigintaduonions
-
-    Provides:
-      1. Property-based Monte Carlo sweeps over thousands of 32D elements:
-         - Associativity failure rate: ||[a, b, c]|| > eps
-         - Flexibility survival: [a, b, a] == 0
-         - Power-associativity survival up to degree 4
-         - Left & right alternativity survival/failure
-         - Middle Moufang identity survival/failure
-         - Akivis identity & non-commutative Jordan identity survival
-         - Norm non-multiplicativity ratio distribution: ||a*b|| / (||a|| * ||b||)
-      2. Performance benchmarks:
-         - Trigintaduonions.mul (1,024 real multiplications), exp, log, slerp, buffer round-trip
-         - AlgebraTools linear multiplication matrix & nullspace solver
-         - Spring / RadianSpring / TrigintaduonionsSpring cold vs. cached evaluation & Impulse after idle
-         - GeodesicSpring substepping behavior (when present)
-         - Comparison against LuaQuaternion (when present)
-]]
-
-local Trigintaduonions = require(script.Parent.Trigintaduonions)
-local AlgebraTools = require(script.Parent.AlgebraTools)
-local Spring = require(script.Parent.Spring)
-local RadianSpring = require(script.Parent.RadianSpring)
-local TrigintaduonionsSpring = require(script.Parent.TrigintaduonionsSpring)
-local Bridge = require(script.Parent.Bridge)
+local Trigintaduonions = require("./Trigintaduonions")
+local AlgebraTools = require("./AlgebraTools")
+local Spring = require("./Spring")
+local RadianSpring = require("./RadianSpring")
+local TrigintaduonionsSpring = require("./TrigintaduonionsSpring")
+local Bridge = require("./Bridge")
+local Batch = (require :: any)(script.Parent.Batch)
+local EntityBuffer = (require :: any)(script.Parent.EntityBuffer)
 
 type Trigintaduonion = Trigintaduonions.Trigintaduonion
 
@@ -81,10 +62,27 @@ export type GeodesicSubstepReport = {
 	differenceNorm: number,
 }
 
+export type GeodesicFrameSpikeReport = {
+	present: boolean,
+	singleCallUs: number,
+	singleCallMaxUs: number,
+	constructUs: number,
+	splitChunkMaxUs: number,
+	splitChunkMedianUs: number,
+	splitChunkMeanUs: number,
+	singleVsRefRad: number,
+	splitVsRefRad: number,
+	splitVsSingleRad: number,
+	frameBudgetUs: number,
+	exceedsFrame: boolean,
+}
+
 export type BenchmarkSuiteReport = {
 	properties: PropertyReport,
 	geodesicSubstep: GeodesicSubstepReport,
 	timings: { TimingResult },
+	batchTimings: { TimingResult },
+	geodesicSpike: GeodesicFrameSpikeReport,
 	summaryText: string,
 }
 
@@ -106,6 +104,18 @@ type LuaQuatModule = {
 local Benchmarks = {}
 
 local DEFAULT_SEED = 20261124
+
+local rngFactory: ((seed: number?) -> any)? = nil
+
+function Benchmarks.setRngFactory(factory: ((seed: number?) -> any)?)
+	rngFactory = factory
+end
+
+local injectedGeodesicSpring: GeodesicSpringModule? = nil
+
+function Benchmarks.setGeodesicSpring(module: GeodesicSpringModule?)
+	injectedGeodesicSpring = module
+end
 
 local function findOptionalModule(name: string): ModuleScript?
 	local parent = script.Parent
@@ -130,6 +140,9 @@ local function findOptionalModule(name: string): ModuleScript?
 end
 
 local function tryRequireGeodesicSpring(): GeodesicSpringModule?
+	if injectedGeodesicSpring ~= nil then
+		return injectedGeodesicSpring
+	end
 	local modScript = findOptionalModule("GeodesicSpring")
 	if not modScript then
 		return nil
@@ -153,11 +166,14 @@ local function tryRequireLuaQuaternion(): LuaQuatModule?
 	return nil
 end
 
-local function makeRng(seed: number?): Random
+local function makeRng(seed: number?): any
+	if rngFactory ~= nil then
+		return rngFactory(seed)
+	end
 	return Random.new(if seed ~= nil then seed else DEFAULT_SEED)
 end
 
-local function sampleElement(rng: Random, scale: number): Trigintaduonion
+local function sampleElement(rng: any, scale: number): Trigintaduonion
 	local components: { [number]: number } = {}
 	for i = 1, 32 do
 		components[i] = rng:NextNumber(-scale, scale)
@@ -187,15 +203,13 @@ local function measureUs(label: string, iterations: number, fn: () -> ()): Timin
 	}
 end
 
-------------------------------------------------------------------------
--- 1. Property-Based Algebraic Identities Over N Random 32D Elements
-------------------------------------------------------------------------
-
 function Benchmarks.runPropertySweep(trials: number?, seed: number?, eps: number?): PropertyReport
 	local n = math.max(1, math.floor(trials or 2000))
 	local usedSeed = if seed ~= nil then seed else DEFAULT_SEED
 	local rng = makeRng(usedSeed)
 	local tol = eps or 1e-7
+
+	local ZERO = Trigintaduonions.new()
 
 	local associativeCount = 0
 	local nonAssociativeCount = 0
@@ -223,7 +237,7 @@ function Benchmarks.runPropertySweep(trials: number?, seed: number?, eps: number
 			nonAssociativeCount += 1
 		end
 
-		if Trigintaduonions.isZero(AlgebraTools.associator(a, b, a)) then
+		if Trigintaduonions.approxEq(AlgebraTools.associator(a, b, a), ZERO, tol) then
 			flexibleHoldCount += 1
 		end
 
@@ -238,21 +252,21 @@ function Benchmarks.runPropertySweep(trials: number?, seed: number?, eps: number
 			powerAssoc4HoldCount += 1
 		end
 
-		if Trigintaduonions.isZero(AlgebraTools.leftAlternator(a, b)) then
+		if Trigintaduonions.approxEq(AlgebraTools.leftAlternator(a, b), ZERO, tol) then
 			leftAlternativeHoldCount += 1
 		end
-		if Trigintaduonions.isZero(AlgebraTools.rightAlternator(a, b)) then
+		if Trigintaduonions.approxEq(AlgebraTools.rightAlternator(a, b), ZERO, tol) then
 			rightAlternativeHoldCount += 1
 		end
 
-		if Trigintaduonions.isZero(AlgebraTools.moufangDefect(a, b, c)) then
+		if Trigintaduonions.approxEq(AlgebraTools.moufangDefect(a, b, c), ZERO, tol) then
 			moufangHoldCount += 1
 		end
 
-		if Trigintaduonions.isZero(AlgebraTools.akivisDefect(a, b, c)) then
+		if Trigintaduonions.approxEq(AlgebraTools.akivisDefect(a, b, c), ZERO, tol) then
 			akivisHoldCount += 1
 		end
-		if Trigintaduonions.isZero(AlgebraTools.jordanDefect(a, b)) then
+		if Trigintaduonions.approxEq(AlgebraTools.jordanDefect(a, b), ZERO, tol) then
 			jordanHoldCount += 1
 		end
 
@@ -290,10 +304,6 @@ function Benchmarks.runPropertySweep(trials: number?, seed: number?, eps: number
 		meanNormRatio = ratioSum / n,
 	}
 end
-
-------------------------------------------------------------------------
--- 2. GeodesicSpring Substepping Check
-------------------------------------------------------------------------
 
 function Benchmarks.measureGeodesicSubstepping(seed: number?): GeodesicSubstepReport
 	local GeodesicSpring = tryRequireGeodesicSpring()
@@ -337,10 +347,6 @@ function Benchmarks.measureGeodesicSubstepping(seed: number?): GeodesicSubstepRe
 		differenceNorm = diffNorm,
 	}
 end
-
-------------------------------------------------------------------------
--- 3. Performance Benchmarks & LuaQuaternion / GeodesicSpring Comparisons
-------------------------------------------------------------------------
 
 function Benchmarks.runPerformanceBenchmarks(
 	mulIterations: number?,
@@ -456,7 +462,6 @@ function Benchmarks.runPerformanceBenchmarks(
 		end)
 	)
 
-	-- Verify Impulse after a 10s idle period on 32D Spring (5 on e5 -> index 6)
 	local idleClock = 100
 	local idleSpring = Spring.new(Trigintaduonions.new({}), 0.7, 6, function()
 		return idleClock
@@ -495,9 +500,255 @@ function Benchmarks.runPerformanceBenchmarks(
 	return results
 end
 
-------------------------------------------------------------------------
--- 4. Full Report Formatter
-------------------------------------------------------------------------
+local function batchIterations(n: number): number
+	if n <= 100 then
+		return 200
+	elseif n <= 1000 then
+		return 50
+	else
+		return 10
+	end
+end
+
+function Benchmarks.runBatchBenchmarks(sizes: { number }?, seed: number?): { TimingResult }
+	local ns: { number } = if sizes ~= nil then sizes else { 100, 1000, 10000 }
+	local rng = makeRng(seed)
+	local results: { TimingResult } = {}
+
+	local simClock = 0
+	local clockFn = function(): number
+		return simClock
+	end
+	local dt = 0.016
+
+	for _, n in ipairs(ns) do
+		local iters = batchIterations(n)
+
+		local values: { Trigintaduonion } = {}
+		for i = 1, n do
+			values[i] = sampleElement(rng, 2)
+		end
+		local targets: { Trigintaduonion } = {}
+		for i = 1, n do
+			targets[i] = sampleElement(rng, 2)
+		end
+		local pos = Batch.fromValues(values)
+		local vel = Batch.new(n)
+		local tgt = Batch.fromValues(targets)
+		local work = Batch.new(n)
+
+		table.insert(
+			results,
+			measureUs("Batch timeSkipBatch N=" .. n, iters, function()
+				Batch.timeSkipBatch(pos, vel, tgt, 0.65, 8, dt)
+			end)
+		)
+		table.insert(
+			results,
+			measureUs("Batch addIntoBatch N=" .. n, iters, function()
+				Batch.addIntoBatch(work, pos, tgt)
+			end)
+		)
+		table.insert(
+			results,
+			measureUs("Batch normalizeBatch N=" .. n, iters, function()
+				Batch.normalizeBatch(work, pos)
+			end)
+		)
+
+		local tSprings: { any } = {}
+		for i = 1, n do
+			local s = TrigintaduonionsSpring.new(values[i], 0.65, 8, clockFn)
+			s.Target = targets[i]
+			tSprings[i] = s
+		end
+		table.insert(
+			results,
+			measureUs("TrigintaduonionsSpring TimeSkip x" .. n, iters, function()
+				for i = 1, n do
+					(tSprings[i] :: any):TimeSkip(dt)
+				end
+			end)
+		)
+
+		local gSprings: { any } = {}
+		local destP: { Trigintaduonion } = {}
+		local destV: { Trigintaduonion } = {}
+		for i = 1, n do
+			local s = Spring.new(values[i], 0.65, 8, clockFn)
+			s.Target = targets[i]
+			gSprings[i] = s
+			destP[i] = Trigintaduonions.new(values[i])
+			destV[i] = Trigintaduonions.new()
+		end
+		table.insert(
+			results,
+			measureUs("Spring StepInto x" .. n, iters, function()
+				for i = 1, n do
+					(gSprings[i] :: any):StepInto(dt, destP[i], destV[i])
+				end
+			end)
+		)
+
+		for _, mode in ipairs({ "Dense", "Sparse" }) do
+			table.insert(
+				results,
+				measureUs("Batch pack " .. mode .. " N=" .. n, iters, function()
+					Batch.pack(pos, mode, "f64")
+				end)
+			)
+			local packed = Batch.pack(pos, mode, "f64")
+			table.insert(
+				results,
+				measureUs("Batch unpack " .. mode .. " N=" .. n, iters, function()
+					Batch.unpack(packed)
+				end)
+			)
+			table.insert(
+				results,
+				measureUs("EntityBuffer pack " .. mode .. " N=" .. n, iters, function()
+					EntityBuffer.pack(values, n, 1, mode)
+				end)
+			)
+			local ebPacked = EntityBuffer.pack(values, n, 1, mode)
+			table.insert(
+				results,
+				measureUs("EntityBuffer unpack " .. mode .. " N=" .. n, iters, function()
+					EntityBuffer.unpack(ebPacked)
+				end)
+			)
+		end
+	end
+
+	return results
+end
+
+function Benchmarks.measureGeodesicFrameSpike(seed: number?): GeodesicFrameSpikeReport
+	local GeodesicSpring = tryRequireGeodesicSpring()
+	if not GeodesicSpring then
+		return {
+			present = false,
+			singleCallUs = 0,
+			singleCallMaxUs = 0,
+			constructUs = 0,
+			splitChunkMaxUs = 0,
+			splitChunkMedianUs = 0,
+			splitChunkMeanUs = 0,
+			singleVsRefRad = 0,
+			splitVsRefRad = 0,
+			splitVsSingleRad = 0,
+			frameBudgetUs = 1000000 / 60,
+			exceedsFrame = false,
+		}
+	end
+
+	local simClock = 0
+	local clockFn = function(): number
+		return simClock
+	end
+
+	local function makeGeo(): any
+		local p0 = Trigintaduonions.new({ [1] = math.cos(0.5), [2] = math.sin(0.5) })
+		local g = (GeodesicSpring :: any).new(p0, 1, 1, clockFn)
+		g.Target = Trigintaduonions.basis(0)
+		local v = table.create(32, 0)
+		v[3] = 50
+		g:Impulse(Trigintaduonions.fromArray(v))
+		return g
+	end
+
+	local function angBetween(a: Trigintaduonion, b: Trigintaduonion): number
+		return math.acos(math.max(-1, math.min(1, Trigintaduonions.dot(a, b))))
+	end
+
+	local singleRuns = 7
+	local singleTimes: { number } = {}
+	for r = 1, singleRuns do
+		local g = makeGeo()
+		local t0 = os.clock()
+		g:TimeSkip(1.0)
+		singleTimes[r] = (os.clock() - t0) * 1e6
+	end
+	table.sort(singleTimes)
+	local singleCallUs = singleTimes[4]
+	local singleCallMaxUs = singleTimes[singleRuns]
+
+	local constructTimes: { number } = {}
+	for r = 1, singleRuns do
+		local c0 = os.clock()
+		local _g = makeGeo()
+		constructTimes[r] = (os.clock() - c0) * 1e6
+	end
+	table.sort(constructTimes)
+	local constructUs = constructTimes[4]
+
+	local splitRuns = 3
+	local chunkMedians: { number } = {}
+	local splitChunkMeanUs = 0
+	do
+		local perChunk: { { number } } = {}
+		for c = 1, 20 do
+			perChunk[c] = {}
+		end
+		for _ = 1, splitRuns do
+			local split = makeGeo()
+			for c = 1, 20 do
+				local s0 = os.clock()
+				split:TimeSkip(0.05)
+				table.insert(perChunk[c], (os.clock() - s0) * 1e6)
+			end
+		end
+		local chunkSumUs = 0
+		for c = 1, 20 do
+			table.sort(perChunk[c])
+			chunkMedians[c] = perChunk[c][2]
+			chunkSumUs += chunkMedians[c]
+		end
+		splitChunkMeanUs = chunkSumUs / 20
+	end
+	local splitChunkMaxUs = 0
+	for c = 1, 20 do
+		if chunkMedians[c] > splitChunkMaxUs then
+			splitChunkMaxUs = chunkMedians[c]
+		end
+	end
+	local sortedMedians: { number } = {}
+	for c = 1, 20 do
+		sortedMedians[c] = chunkMedians[c]
+	end
+	table.sort(sortedMedians)
+	local splitChunkMedianUs = (sortedMedians[10] + sortedMedians[11]) / 2
+
+	local single = makeGeo()
+	single:TimeSkip(1.0)
+	local split = makeGeo()
+	for _ = 1, 20 do
+		split:TimeSkip(0.05)
+	end
+	local fine = makeGeo()
+	for _ = 1, 200 do
+		fine:TimeSkip(0.005)
+	end
+	local singleVsRef = angBetween(single.Position, fine.Position)
+	local splitVsRef = angBetween(split.Position, fine.Position)
+	local splitVsSingle = angBetween(split.Position, single.Position)
+
+	local budgetUs = 1000000 / 60
+	return {
+		present = true,
+		singleCallUs = singleCallUs,
+		singleCallMaxUs = singleCallMaxUs,
+		constructUs = constructUs,
+		splitChunkMaxUs = splitChunkMaxUs,
+		splitChunkMedianUs = splitChunkMedianUs,
+		splitChunkMeanUs = splitChunkMeanUs,
+		singleVsRefRad = singleVsRef,
+		splitVsRefRad = splitVsRef,
+		splitVsSingleRad = splitVsSingle,
+		frameBudgetUs = budgetUs,
+		exceedsFrame = singleCallUs > budgetUs,
+	}
+end
 
 function Benchmarks.runAll(
 	trials: number?,
@@ -509,6 +760,8 @@ function Benchmarks.runAll(
 	local props = Benchmarks.runPropertySweep(trials, usedSeed)
 	local geoReport = Benchmarks.measureGeodesicSubstepping(usedSeed)
 	local timings = Benchmarks.runPerformanceBenchmarks(mulIterations, springIterations, usedSeed)
+	local batchTimings = Benchmarks.runBatchBenchmarks(nil, usedSeed)
+	local spike = Benchmarks.measureGeodesicFrameSpike(usedSeed)
 
 	local lines: { string } = {
 		`=== Trigintaduonion Thesis Benchmark Report (seed={props.seed}, N={props.trials}) ===`,
@@ -532,10 +785,45 @@ function Benchmarks.runAll(
 		table.insert(lines, string.format("  %-52s %8.2f us/op  (%8.0f ops/s)", t.label, t.meanUs, t.opsPerSec))
 	end
 
+	table.insert(lines, "--- Batch (Phase 3) ---")
+	for _, t in batchTimings do
+		table.insert(lines, string.format("  %-52s %8.2f us/op  (%8.0f ops/s)", t.label, t.meanUs, t.opsPerSec))
+	end
+
+	if spike.present then
+		table.insert(
+			lines,
+			string.format(
+				"GeodesicSpring frame spike |v|=50 TimeSkip(1.0): median %.0f us/call (max %.0f, construct %.0f us) vs 60 FPS budget %.0f us -- %s",
+				spike.singleCallUs,
+				spike.singleCallMaxUs,
+				spike.constructUs,
+				spike.frameBudgetUs,
+				if spike.exceedsFrame then "EXCEEDS ONE FRAME" else "within one frame"
+			)
+		)
+		table.insert(
+			lines,
+			string.format(
+				"  split 20x0.05: max chunk (median-of-3) %.0f us, median chunk %.0f us, mean %.0f us; single-vs-ref %.6f rad, split-vs-ref %.6f rad, split-vs-single %.6f rad",
+				spike.splitChunkMaxUs,
+				spike.splitChunkMedianUs,
+				spike.splitChunkMeanUs,
+				spike.singleVsRefRad,
+				spike.splitVsRefRad,
+				spike.splitVsSingleRad
+			)
+		)
+	else
+		table.insert(lines, "GeodesicSpring frame spike: module not present")
+	end
+
 	return {
 		properties = props,
 		geodesicSubstep = geoReport,
 		timings = timings,
+		batchTimings = batchTimings,
+		geodesicSpike = spike,
 		summaryText = table.concat(lines, "\n"),
 	}
 end
