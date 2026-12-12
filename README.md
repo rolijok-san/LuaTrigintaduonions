@@ -10,7 +10,7 @@
 				[![Tests](https://img.shields.io/badge/checks-4%2C261%20passing-brightgreen.svg)](#verification--benchmarks)
 					[![Mutants](https://img.shields.io/badge/mutants%20killed-44%2F44-success.svg)](#verification--benchmarks)
 
-						[Usage](#-usage) • [Architecture](#-architecture) • [Recent Changes](#-recent-changes-v1410-to-v200--v4) • [Gotchas](#-gotchas-and-rules) • [Verification](#-verification--benchmarks)
+						[Usage](#-usage) • [Architecture](#-architecture) • [Recent Changes](#-recent-changes-v1410-to-v200) • [Gotchas](#-gotchas-and-rules) • [Verification](#-verification--benchmarks)
 
 							</div>
 
@@ -18,7 +18,7 @@
 
 							Because we aren't typing Cayley–Dickson 50 times in this README, we'll abbreviate Cayley–Dickson as **C.D.** from here on.
 
-							`LuaTrigintaduonions` is a `--!strict`, `--!native` Luau library built around 32-dimensional trigintaduonions (the fifth C.D. doubling, also called pathions). Along with the core 32D math, it includes non-associative algebra helpers, zero-divisor and box-kite utilities, analytical springs, pose/angle springs, a bridge module, binary buffer packing, and multi-entity buffers.
+							`LuaTrigintaduonions` is a `--!strict` Luau library built around 32-dimensional trigintaduonions (the fifth C.D. doubling, also called pathions). Along with the core 32D math, it includes non-associative algebra helpers, zero-divisor and box-kite utilities, analytical springs, pose/angle springs, a bridge module, binary buffer packing, and multi-entity buffers.
 
 							In Roblox, it powers 242 scripts in my own unreleased project for damped springs, `GeodesicSpring` vehicle gimbals, weapon recoil/sway, `2π`-wrapped UI compasses, and sparse `EntityBuffer` replication over remotes.
 
@@ -111,14 +111,14 @@ GSPR -.-> BENCH
 BATCH -.-> BENCH
 ```
 
-## Recent Changes (`v1.41.0` to `v2.0.0 + v4`)
+## Recent Changes (`v1.41.0` to `v2.0.0`)
 
 - **`PoseSpring` + 25 channels:** Pairs a `CFrame` with 25 extra channels for poses/blends, with short-arc target alignment and `atan2`-based error checks.
 	- **`EntityBuffer` v1 & v2:** Packs entity-major 32D arrays with a 4-byte header in `"Dense"` or `"Sparse"` mode (a `u32` bitmask flags non-zero components so only those `f64` values get written), plus `v2` `f32`/quantized modes and lazy validation.
 	- **In-place stepping & scratch reuse:** `Spring:StepInto(delta, destPosition?, destVelocity?)` writes directly into caller buffers instead of allocating new tables every step. `copyInto`, `addInto`, scratch buffers, and `Batch` cut down per-frame allocations in hot paths.
 	- **Safer `BufferRemote`:** `ConnectServer` and `ConnectClient` warn on non-buffer payloads or failed unpacks instead of silently dropping them; `Unpack` returns `false` on `NaN`, `inf`, or out-of-range trig values.
 	- **`CFrame` `AngularVelocity` in `Spring` (`v2.0.0`):** Because `CFrame` rotations wrap past `π`, `spring.AngularVelocity` and `PeekAngularVelocity()` use a `Vector3` when `|w| > π` (setting `Velocity` with a `CFrame` still works for backwards compatibility).
-	- **Aliasing & `acos` fixes (`v3`–`v4`):** Keep refurbished springs paired with the `v2` core via internal `fromArrayAdopt` scratch views rather than mixing old `v1.41.0` springs with the `v2` core. Commits copy state cleanly to avoid double-counted motion, `MigrateState` handles `v0 -> v1` `GeodesicSpring` buffers, and `atan2` replaces `math.acos` clamping floors in `GeodesicSpring` and `PoseSpring:GetError()`.
+	- **Aliasing & `acos` fixes:** Keep refurbished springs paired with the `v2` core via internal `fromArrayAdopt` scratch views rather than mixing old `v1.41.0` springs with the `v2` core. Commits copy state cleanly to avoid double-counted motion, `MigrateState` handles `v0 -> v1` `GeodesicSpring` buffers, and `atan2` replaces `math.acos` clamping floors in `GeodesicSpring` and `PoseSpring:GetError()`.
 
 	## Gotchas and Rules
 
