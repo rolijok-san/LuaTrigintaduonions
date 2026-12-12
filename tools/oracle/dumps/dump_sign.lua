@@ -4,6 +4,7 @@
 -- Run from the shims dir. Stdout only.
 local T = require("../../../src/scxr/Trigintaduonions")
 
+
 local DIM = 32
 for i = 0, DIM - 1 do
 	for j = 0, DIM - 1 do

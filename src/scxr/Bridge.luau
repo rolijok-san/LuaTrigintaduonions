@@ -1,19 +1,7 @@
 --!strict
 --[[
 
- ▓▓      ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▓▓▓▓ ▐▓▓▓▓▓▓▄ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓▓▓▄   ▐▓▓▓▓▓▓▓▓   ▐▓▓▓   ▐▓▓▓▓▓   ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄   ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄    ▐▓▓▓▓▓▓
-▐▓▓      ▐▓▓  ▐▓▓  ▐▓▓▐▓▓     ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓ ▐▓▓     ▐▓▓     ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓▐▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓     
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓▓    ▐▓▓    ▐▓▓▓▓▓▓▀ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓▓▓▓▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▓▓▓ 
-▐▒▒      ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒      ▐▒▒
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░
-▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒
- ▐▓▓▓▓▓   ▐▓▓▓▓▓  ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓▓▒▒    ▐▓▓▓▓▓    ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓   ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓ 
-
-Bridge -- Conversions between 32D Trigintaduonions, 4D quaternions, Vector3, and CFrame.
+Bridge! Conversions between 32D Trigintaduonions, 4D quaternions, Vector3, and CFrame.
 
 Created by CRIMOFD (2025). Released under the MIT License.
 
@@ -41,15 +29,6 @@ type QuaternionBackend = {
 	new: (x: number, y: number, z: number, w: number) -> any,
 	fromCFrame: (cf: CFrame) -> any,
 }
-
--- (No EPSILON threshold in this module anymore: Bridge.toCFrame
--- normalises with an exact-zero test, not a magnitude cutoff — see
--- toCFrame. A subnormal quaternion is a valid rotation. This is the
--- ONE EPSILON POLICY (core PRODUCTION NOTES (f), user decision
--- 2026-12-08): error only if undefined or unrepresentable. Bridge
--- holds no tolerance literals of its own; the core's frozen
--- Trigintaduonions.Tolerances is the single source if one is ever
--- needed here.)
 
 local BuiltinQuat = {}
 BuiltinQuat.__index = BuiltinQuat
@@ -154,23 +133,6 @@ function Bridge.toCFrame(x: Trigintaduonion): CFrame
 	local py: number = x[6]
 	local pz: number = x[7]
 
-	-- Quaternion normalisation, per-component division only (never a
-	-- 1/normSq reciprocal — same rule as the v2 core's normalizeInto):
-	--   1. Find m = max |component| and divide every component by m, so
-	--      the scaled quaternion has max-abs exactly 1 and a scaled
-	--      normSq in [1, 4] — no overflow, no underflow, at any scale.
-	--   2. Divide each scaled component by the scaled norm.
-	-- This preserves the direction of SUBNORMAL quaternions (v1
-	-- computed normSq = q.q, which underflows to 0 below ~1e-154 and
-	-- silently dropped the rotation via the normSq < 1e-9 branch) and
-	-- of HUGE quaternions (|q| ~ 1e308: v1's normSq was inf, so every
-	-- component divided by inf came out 0 — a degenerate zero
-	-- quaternion handed to CFrame.new).
-	-- A ZERO quaternion has no direction: it THROWS (documented
-	-- contract) instead of silently snapping rotation to identity,
-	-- which used to hide long-way nlerp paths that pass through ~0
-	-- (audit findings 2 / B4). Callers that genuinely want "position
-	-- only" should pass an identity quaternion (1, 0, 0, 0).
 	local function assertFiniteQuatSlot(v: number, name: string)
 		assert(typeof(v) == "number", "Bridge.toCFrame: " .. name .. " must be a number")
 		assert(v == v, "Bridge.toCFrame: " .. name .. " must not be NaN")
@@ -186,9 +148,6 @@ function Bridge.toCFrame(x: Trigintaduonion): CFrame
 
 	local m = math.max(math.abs(qW), math.abs(qX), math.abs(qY), math.abs(qZ))
 	assert(m > 0, "Bridge.toCFrame: quaternion slots are all zero; a zero quaternion has no rotation (pass an identity quaternion for position-only)")
-	-- -0 normalised to +0 (same rule as the core, PRODUCTION NOTES (g)):
-	-- a -0 quaternion slot divided by m stays -0, and a CFrame built
-	-- from it would carry the -0 into the rotation matrix.
 	local sW = qW / m + 0
 	local sX = qX / m + 0
 	local sY = qY / m + 0
@@ -203,8 +162,6 @@ function Bridge.project3D(x: Trigintaduonion, axisA: number?, axisB: number?, ax
 	local c = axisC or 3
 
 	local function checkAxis(axis: number, name: string)
-		-- `name` already carries the "Bridge.project3D: " prefix from the
-		-- call sites below, so this error names the function.
 		assert(axis % 1 == 0 and axis >= 0 and axis <= 31, name .. " must be an integer in 0..31")
 	end
 	checkAxis(a, "Bridge.project3D: axisA")

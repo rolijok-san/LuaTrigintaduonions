@@ -1,7 +1,6 @@
 --!strict
---!native
 --[[
-	Batch -- Structure-of-Arrays (SoA) batches of trigintaduonions.
+	Batch, Structure-of-Arrays (SoA) batches of trigintaduonions.
 	Phase 3 (Performance), 2026-12-08. MIT License (CRIMOFD 2025, library).
 ]]
 

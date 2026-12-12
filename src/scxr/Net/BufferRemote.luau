@@ -1,20 +1,6 @@
 --!strict
---!native
 --[[
-
- ▓▓      ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▓▓▓▓ ▐▓▓▓▓▓▓▄ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓▓▓▄   ▐▓▓▓▓▓▓▓▓   ▐▓▓▓   ▐▓▓▓▓▓   ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄   ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄    ▐▓▓▓▓▓▓
-▐▓▓      ▐▓▓  ▐▓▓  ▐▓▓▐▓▓     ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓ ▐▓▓     ▐▓▓     ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓▐▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓     
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓▓    ▐▓▓    ▐▓▓▓▓▓▓▀ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓▓▓▓▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▓▓▓ 
-▐▒▒      ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒      ▐▒▒
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░
-▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒
- ▐▓▓▓▓▓   ▐▓▓▓▓▓  ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓▓▒▒    ▐▓▓▓▓▓    ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓   ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓ 
-
-BufferRemote -- Buffered network transport helpers.
+BufferRemote! Buffered network transport helpers.
 
 Created by CRIMOFD (2025). Released under the MIT License.
 
@@ -64,7 +50,7 @@ including the arg-count/tag bytes.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local Trigintaduonions = require("./Trigintaduonions")
+local Trigintaduonions = require("../Trigintaduonions")
 
 local TAG_NIL = 0
 local TAG_FALSE = 1
@@ -88,16 +74,7 @@ local MAX_STRING_BYTES = 16384
 local MAX_DEPTH = 8
 local UNRELIABLE_PAYLOAD_LIMIT = 900
 local INITIAL_CAPACITY = 256
-
--- Largest finite f32 magnitude (~3.4028235e38). A trigintaduonion
--- component beyond it cannot be represented in f32 mode (Phase 2b:
--- Pack now throws instead of silently packing inf).
 local F32_MAX = 3.4028234663852886e38
-
--- Versioned envelope (Phase 2b): PackV2 prefixes the v1 payload
--- with [0x52 'R'][version 1]. UnpackV2 accepts only that envelope;
--- v1 Unpack rejects a v2 payload (0x52 reads as an arg count of 82
--- and the length check fails) instead of misreading it.
 local V2_MAGIC = 0x52
 local V2_VERSION = 1
 
@@ -276,14 +253,6 @@ local function writeValue(w: Writer, val: any, f64: boolean, depth: number)
 		if getmetatable(tbl :: any) == Trigintaduonions then
 			writeU8(w, TAG_TRIGINTADUONION)
 			for i = 1, 32 do
-				-- Phase 2b: Pack validates trigintaduonions the same
-				-- way Unpack does (audit finding 8, extended to the
-				-- pack side). A NaN/inf component, or a component
-				-- beyond the f32 range in f32 mode, THROWS here --
-				-- fail fast at the trust boundary -- instead of
-				-- packing bytes that Unpack would then reject.
-				-- (Scalar f32/f64 values are still passed through
-				-- unchecked, as documented in the file header.)
 				local c = tbl[i] or 0
 				if c ~= c then
 					error("BufferRemote: cannot pack trigintaduonion component " .. i .. " (NaN)", 0)
@@ -443,13 +412,6 @@ local function readValue(r: Reader, f64: boolean, depth: number): (boolean, any)
 			end
 			r.cursor += stride
 		end
-		-- Refurbishment (audit finding 8): validate BEFORE fromArray.
-		-- A crafted NaN/inf component, or an f32 overflow (|x| > 3.4e38
-		-- packs to inf), must be rejected, not silently accepted as a
-		-- trigintaduonion — and the throw must surface as an unpack
-		-- FAILURE (see unpackArgs), never out of Unpack / Connect*.
-		-- Explicit check (not relying on fromArray alone) so the rule
-		-- holds whatever the core's validation toggle says.
 		for i = 1, 32 do
 			local c = components[i]
 			if c ~= c then
@@ -502,10 +464,6 @@ local function packArgs(f64: boolean, ...: any): buffer
 	return finalBuf
 end
 
--- Reads the arg list. Returns (false, {}, 0) on malformed data; may
--- THROW on a validation failure (non-finite trigintaduonion, bad
--- CFrame rotation, ...). Callers must go through unpackArgs, which
--- converts the throw into a clean failure.
 local function readArgs(f64: boolean, data: buffer): (boolean, { any }, number)
 	local len = buffer.len(data)
 	if len < 1 then
@@ -536,12 +494,6 @@ local function readArgs(f64: boolean, data: buffer): (boolean, { any }, number)
 	return true, out, argCount
 end
 
--- Refurbishment (audit finding 8): the v2 core's fromArray validates
--- finite, so a corrupted payload — or an f32 overflow — used to THROW
--- out of Unpack / ConnectServer / ConnectClient, which have no pcall
--- anywhere. The throw is now caught here and reported as an unpack
--- failure, matching the module's warn-on-failure story: Unpack returns
--- (false), the Connect* handlers warn and drop the payload.
 local function unpackArgs(f64: boolean, data: buffer): (boolean, { any }, number)
 	local ok, success, args, count = pcall(readArgs, f64, data)
 	if not ok or not success then
@@ -580,14 +532,6 @@ function BufferRemote.Unpack(self: BufferRemote, data: buffer): (boolean, ...any
 	return true, table.unpack(args, 1, count)
 end
 
--- Versioned envelope (Phase 2b): PackV2 prefixes the v1 payload
--- with [0x52 'R'][version 1] so a future format change can be
--- detected instead of misread. The payload itself is byte-identical
--- to v1 (same tags, same f32/f64 choice); only the envelope is new.
--- UnpackV2 accepts ONLY the envelope (a v1 payload, a bad version,
--- or a truncated buffer returns false); v1 Unpack rejects a v2
--- payload (the magic reads as arg count 82 and the length check
--- fails). Use PackV2/UnpackV2 when both ends are on this version.
 local function packArgsV2(f64: boolean, ...: any): buffer
 	local inner = packArgs(f64, ...)
 	local out = buffer.create(2 + buffer.len(inner))

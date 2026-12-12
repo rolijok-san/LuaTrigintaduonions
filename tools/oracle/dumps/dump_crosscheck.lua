@@ -5,7 +5,7 @@
 -- Trigintaduonions.lua (verbatim copy) and AlgebraTools.lua (require
 -- repointed to ./Trigintaduonions). Seed 0xC0FFEE, LCG, no Random.
 local T = require("../../../src/scxr/Trigintaduonions")
-local AT = require("../../../src/scxr/AlgebraTools")
+local AT = require("../../../src/scxr/Tools/AlgebraTools")
 
 local DIM = 32
 local state = 0xC0FFEE

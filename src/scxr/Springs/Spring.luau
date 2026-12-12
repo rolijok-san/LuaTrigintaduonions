@@ -1,21 +1,7 @@
 --!strict
---!native
 --[[
 
-▓▓      ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▓▓▓▓ ▐▓▓▓▓▓▓▄ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓▓▓▄   ▐▓▓▓▓▓▓▓▓   ▐▓▓▓   ▐▓▓▓▓▓   ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄   ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄    ▐▓▓▓▓▓▓
-▐▓▓      ▐▓▓  ▐▓▓  ▐▓▓▐▓▓     ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓ ▐▓▓     ▐▓▓     ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓▐▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓
-
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓▓    ▐▓▓    ▐▓▓▓▓▓▓▀ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓▓▓▓▓▓ ▐▓▓  ▐▓▓  ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▓▓▓
-▐▒▒      ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒      ▐▒▒
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░  ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░  ▐░░
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░  ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░  ▐░░
-▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒
-▐▓▓▓▓▓   ▐▓▓▓▓▓  ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓▓▒▒    ▐▓▓▓▓▓    ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓   ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓
-
-Spring -- Generic analytical damped harmonic oscillator (number, Vector2/3, CFrame, 32D).
+Spring! Shaboing. Generic analytical damped harmonic oscillator (number, Vector2/3, CFrame, 32D).
 
 Created by CRIMOFD (2025). Released under the MIT License.
 ]]
@@ -34,7 +20,7 @@ Supported state spaces T:
   CFrame           (SE(3): linear R^3 position + shortest-arc S^3 orientation)
   Trigintaduonion  (32D Cayley-Dickson vector space via fused zero-alloc loops)
 ]]
-local Trigintaduonions = require("./Trigintaduonions")
+local Trigintaduonions = require("../Trigintaduonions") -- fun fact when i ordered the whole lib this was the first file i wrote, and it was the first file i tested with a real spring. it was a very good day. i remember it well. i was very happy. i still am.
 type Trigintaduonion = Trigintaduonions.Trigintaduonion
 local DIM: number = Trigintaduonions.Dimension or 32
 local ERROR_FORMAT = "%q is not a valid member of Spring."
@@ -45,8 +31,8 @@ local TWO_PI = math.pi * 2
 
 local SCRATCH_POS: { number } = table.create(DIM, 0)
 local SCRATCH_VEL: { number } = table.create(DIM, 0)
-local SCRATCH_POS_TRIG: Trigintaduonion = Trigintaduonions.fromArray(SCRATCH_POS)
-local SCRATCH_VEL_TRIG: Trigintaduonion = Trigintaduonions.fromArray(SCRATCH_VEL)
+local SCRATCH_POS_TRIG: Trigintaduonion = Trigintaduonions.fromArrayAdopt(SCRATCH_POS)
+local SCRATCH_VEL_TRIG: Trigintaduonion = Trigintaduonions.fromArrayAdopt(SCRATCH_VEL)
 
 local function copyTrig(x: Trigintaduonion): Trigintaduonion
 	return Trigintaduonions.new(x)
@@ -601,8 +587,8 @@ local function addValues(kind: number, a: any, b: any): any
 end
 
 function Spring.new(initial: any, damping: number?, speed: number?, clock: (() -> number)?): any
-	local l_damping = if damping ~= nil then math.max(0, damping) else 1
-	local l_speed = if speed ~= nil then math.max(0, speed) else 1
+	local l_damping = if damping ~= nil then math.max(0, damping) else 1.2
+	local l_speed = if speed ~= nil then math.max(0, speed) else 5
 	local l_clock = clock or os.clock
 	local now = l_clock()
 	local kind = classifyValue(initial)
@@ -649,8 +635,8 @@ function Spring.fromHalfLife(
 	clock: (() -> number)?
 ): any
 	assert(damping > 0 and halfLifeSeconds > 0, "fromHalfLife requires positive damping and halfLifeSeconds")
-	local speed = halfLifeSpeed(damping, halfLifeSeconds)
-	return Spring.new(initial, damping, speed, clock)
+	local l_speed = halfLifeSpeed(damping, halfLifeSeconds)
+	return Spring.new(initial, damping, l_speed, clock)
 end
 
 local function commitState(rawSelf: any, pos: any, vel: any, now: number)
@@ -993,11 +979,11 @@ local function SetSettleTime(self: any, settleSeconds: number, damping: number?,
 	assert(threshold == nil or (threshold > 0 and threshold < 1), "SetSettleTime threshold must be in (0, 1)")
 	local now = self._clock()
 	local pos, vel = _positionVelocity(self, now)
-	local z = if damping ~= nil then math.max(1e-4, damping) else math.max(1e-4, self._damping)
+	local l_z = if damping ~= nil then math.max(1e-4, damping) else math.max(1e-4, self._damping)
 	commitState(self, pos, vel, now)
 	self._angularVelocity = self._cachedAngularVelocity
-	self._damping = z
-	self._speed = settleSpeed(z, settleSeconds, threshold or 0.01)
+	self._damping = l_z
+	self._speed = settleSpeed(l_z, settleSeconds, threshold or 0.01)
 	self._cachedTime = -math.huge
 end
 
@@ -1091,6 +1077,7 @@ function Spring.__newindex(self: any, index: string, value: any)
 		assert(typeof(value) == "function", "Spring.Clock must be a function")
 		local position, velocity = _positionVelocity(self, now)
 		local newTime = value()
+		self._clock = value
 		commitState(self, position, velocity, newTime)
 		self._angularVelocity = self._cachedAngularVelocity
 	else
@@ -1104,7 +1091,6 @@ function Spring.__newindex(self: any, index: string, value: any)
 	end
 end
 
--- Self-check for generic type inference and basic spring behavior in --!strict mode.
 do
 	local tick = 0
 	local s = (Spring :: any).new(0, 1, 5, function()

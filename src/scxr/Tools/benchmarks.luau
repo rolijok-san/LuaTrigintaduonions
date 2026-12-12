@@ -1,31 +1,19 @@
 --!strict
 --[[
+Benchmarks, Monte Carlo algebraic identity sweeps & performance timing suite.
 
- ▓▓      ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▓▓▓▓ ▐▓▓▓▓▓▓▄ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓▓▓▄   ▐▓▓▓▓▓▓▓▓   ▐▓▓▓   ▐▓▓▓▓▓   ▐▓▓  ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄   ▐▓▓   ▐▓▓▓   ▐▓▓▓▓▄    ▐▓▓▓▓▓▓
-▐▓▓      ▐▓▓  ▐▓▓  ▐▓▓▐▓▓     ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓ ▐▓▓     ▐▓▓     ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓      ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓▐▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓     
-▐▓▓      ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓▓    ▐▓▓    ▐▓▓▓▓▓▓▀ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓▓▓▓▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓ ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓  ▐▓▓▓▓▓ 
-▐▒▒      ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒      ▐▒▒
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░
-▐░░      ▐░░  ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░    ▐░░    ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░ ▐░░  ▐░░ ▐░░  ▐░░ ▐░░  ▐░░
-▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒ ▐▒▒ ▐▒▒  ▐▒▒    ▐▒▒    ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒  ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒▐▒▒  ▐▒▒  ▐▒▒ ▐▒▒  ▐▒▒
- ▐▓▓▓▓▓   ▐▓▓▓▓▓  ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓  ▐▓▓▓▓▓▓ ▐▓▓ ▐▓▓  ▐▓▓    ▐▓▓    ▐▓▓  ▐▓▓ ▐▓▓▓▒▒    ▐▓▓▓▓▓    ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓   ▐▓▓▓   ▐▓▓  ▐▓▓ ▐▓▓▓▓▓▓ 
-
-Benchmarks -- Monte Carlo algebraic identity sweeps & performance timing suite.
-
-Created by CRIMOFD (2025). Released under the MIT License.
+Created by CRIMOFD (2026). Released under the MIT License.
 ]]
 
-local Trigintaduonions = require("./Trigintaduonions")
-local AlgebraTools = require("./AlgebraTools")
-local Spring = require("./Spring")
-local RadianSpring = require("./RadianSpring")
-local TrigintaduonionsSpring = require("./TrigintaduonionsSpring")
-local Bridge = require("./Bridge")
-local Batch = (require :: any)(script.Parent.Batch)
-local EntityBuffer = (require :: any)(script.Parent.EntityBuffer)
+local Trigintaduonions = require("../Trigintaduonions")
+local AlgebraTools = require("../Tools/AlgebraTools")
+local Spring = require("../Springs/Spring")
+local RadianSpring = require("../Springs/RadianSpring")
+local TrigintaduonionsSpring = require("../Springs/TrigintaduonionsSpring")
+local Bridge = require("../Bridge")
+local EntityBuffer = require("../Net/EntityBuffer")
+local Batch = require("../Batch")
+
 
 type Trigintaduonion = Trigintaduonions.Trigintaduonion
 
@@ -532,9 +520,9 @@ function Benchmarks.runBatchBenchmarks(sizes: { number }?, seed: number?): { Tim
 		for i = 1, n do
 			targets[i] = sampleElement(rng, 2)
 		end
-		local pos = Batch.fromValues(values)
+		local pos = Batch.fromValues(values :: any)
 		local vel = Batch.new(n)
-		local tgt = Batch.fromValues(targets)
+		local tgt = Batch.fromValues(targets :: any)
 		local work = Batch.new(n)
 
 		table.insert(
@@ -590,7 +578,7 @@ function Benchmarks.runBatchBenchmarks(sizes: { number }?, seed: number?): { Tim
 			end)
 		)
 
-		for _, mode in ipairs({ "Dense", "Sparse" }) do
+		for _, mode in ipairs({ "Dense", "Sparse" } :: { any }) do
 			table.insert(
 				results,
 				measureUs("Batch pack " .. mode .. " N=" .. n, iters, function()
@@ -658,7 +646,15 @@ function Benchmarks.measureGeodesicFrameSpike(seed: number?): GeodesicFrameSpike
 	end
 
 	local function angBetween(a: Trigintaduonion, b: Trigintaduonion): number
-		return math.acos(math.max(-1, math.min(1, Trigintaduonions.dot(a, b))))
+	local diffSq = 0
+	local sumSq = 0
+		for i = 1, 32 do
+			local d = a[i] - b[i]
+			local s = a[i] + b[i]
+			diffSq += d * d
+			sumSq += s * s
+		end
+		return 2 * math.atan2(math.sqrt(diffSq), math.sqrt(sumSq))
 	end
 
 	local singleRuns = 7

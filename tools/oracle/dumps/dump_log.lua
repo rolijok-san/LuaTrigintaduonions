@@ -3,7 +3,7 @@
 -- cases for the INDEPENDENT definition-based Python oracle (log_oracle.py).
 -- Seed 0x1CED00 (new review seed; Phase 4 used 0xCA5E77). Run from the shims dir. Stdout only.
 local T = require("../../../src/scxr/Trigintaduonions")
-local AT = require("../../../src/scxr/AlgebraTools")
+local AT = require("../../../src/scxr/Tools/AlgebraTools")
 
 local DIM = 32
 local state = 0x1CED00
